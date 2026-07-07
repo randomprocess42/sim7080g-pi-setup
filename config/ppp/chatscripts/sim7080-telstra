@@ -1,0 +1,13 @@
+# chat script for dialling a PPP data session on a SIM7080G.
+# Install to /etc/chatscripts/sim7080-telstra
+# Change the APN ("telstra.internet") to your carrier's APN.
+ABORT 'BUSY'
+ABORT 'NO CARRIER'
+ABORT 'ERROR'
+ABORT 'NO DIALTONE'
+TIMEOUT 30
+'' AT
+OK ATE0
+OK 'AT+CGDCONT=1,"IP","telstra.internet"'
+OK ATD*99#
+CONNECT ''

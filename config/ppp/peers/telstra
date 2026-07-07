@@ -1,0 +1,23 @@
+# pppd peer for a SIM7080G on the Raspberry Pi GPIO UART.
+# Install to /etc/ppp/peers/telstra , then:  sudo pppd call telstra
+#
+# Edit the APN in the chat script (chatscripts/sim7080-telstra) for your carrier.
+# The modem must already be REGISTERED (AT+CEREG? -> 0,1) before dialling.
+
+/dev/serial0
+57600                 # match the modem's fixed baud (AT+IPR=57600)
+connect "/usr/sbin/chat -v -f /etc/chatscripts/sim7080-telstra"
+noauth
+defaultroute
+replacedefaultroute   # let ppp0 take over the default route; restored on hangup
+usepeerdns            # pick up the carrier's DNS servers
+novj
+novjccomp
+nocrtscts             # the GPIO-header UART has NO hardware flow control
+lock
+noipdefault
+ipcp-accept-local
+ipcp-accept-remote
+maxfail 3
+lcp-echo-interval 10  # detect a dead link and drop it
+lcp-echo-failure 4
